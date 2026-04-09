@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.1.24-3",
+    "lastTouchedAt": "2026-02-11T14:32:12.538Z"
+  },
+  "logging": {
+    "file": "/data/data/com.termux/files/usr/tmp/moltbot/moltbot.log",
+    "redactSensitive": "tools"
+  },
+  "auth": {
+    "profiles": {
+      "openrouter:manual": {
+        "provider": "openrouter",
+        "mode": "token"
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "openrouter/google/gemini-2.5-flash"
+      },
+      "models": {
+        "openrouter/google/gemini-2.5-flash": { "alias": "Gemini Flash" },
+        "openrouter/google/gemini-2.5-flash-lite": { "alias": "Gemini Lite" },
+        "openrouter/google/gemini-3-flash-preview-20251217": { "alias": "Gemini 3" },
+        "openrouter/deepseek/deepseek-v3.2-20251201": { "alias": "DeepSeek V3" },
+        "openrouter/deepseek/deepseek-chat-v3.1": { "alias": "DeepSeek Chat" },
+        "openrouter/x-ai/grok-4.1-fast": { "alias": "Grok 4.1" },
+        "openrouter/x-ai/grok-4-fast": { "alias": "Grok 4" },
+        "openrouter/x-ai/grok-code-fast-1": { "alias": "Grok Code" },
+        "openrouter/anthropic/claude-4.5-sonnet-20250929": { "alias": "Claude Sonnet" },
+        "openrouter/openai/gpt-5-nano-2025-08-07": { "alias": "GPT-5 Nano" },
+        "openrouter/openai/gpt-oss-120b": { "alias": "GPT OSS" },
+        "openrouter/minimax/minimax-m2.1": { "alias": "MiniMax" },
+        "openrouter/arcee-ai/trinity-large-preview": { "alias": "Trinity" },
+        "openrouter/liquid/lfm2-8b-a1b": { "alias": "Liquid" },
+        "openrouter/anthropic/claude-sonnet-4-5": { "alias": "Sonnet 4.5 (paid)" },
+        "openrouter/anthropic/claude-opus-4-5": { "alias": "Opus (paid)" }
+      },
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "maxConcurrent": 4,
+      "subagents": {
+        "maxConcurrent": 8
+      }
+    }
+  },
+  "messages": {
+    "ackReactionScope": "group-mentions"
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto"
+  },
+  "channels": {
+    "whatsapp": {
+      "dmPolicy": "allowlist",
+      "selfChatMode": true,
+      "allowFrom": [
+        "+256779006922"
+      ],
+      "groupPolicy": "allowlist",
+      "mediaMaxMb": 50,
+      "debounceMs": 0
+    },
+    "telegram": {
+      "enabled": true,
+      "dmPolicy": "pairing",
+      "botToken": "7763049736:AAE5kZ8AKMN_vbh76_m5wy00WiPqTM2ShUk",
+      "groupPolicy": "allowlist",
+      "streamMode": "partial"
+    }
+  },
+  "gateway": {
+    "mode": "local"
+  },
+  "plugins": {
+    "entries": {
+      "whatsapp": {
+        "enabled": true
+      },
+      "telegram": {
+        "enabled": true
+      }
+    }
+  }
+}
